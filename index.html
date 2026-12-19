@@ -1,211 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#020711">
-<title>JARVIS 2.0</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#020711">
+
+    <meta name="description"
+          content="JARVIS Advanced Personal Intelligence System">
+
+    <title>JARVIS 2.0</title>
+
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
 
 <main class="interface">
 
-<header class="topbar">
-    <div class="brand">J.A.R.V.I.S.</div>
-    <div class="system">
-        <span class="indicator"></span>
-        SYSTEM ONLINE
-    </div>
-</header>
+    <!-- TOP HEADER -->
 
-<section class="main-display">
+    <header class="topbar">
 
-    <div class="left-panel">
-
-        <div class="panel-title">SYSTEM STATUS</div>
-
-        <div class="mini-circle">
-            <span>98%</span>
+        <div class="brand">
+            J.A.R.V.I.S.
         </div>
 
-        <p>NEURAL ACTIVITY</p>
-        <div class="bar"><span></span></div>
-
-        <p>PROCESSING</p>
-        <div class="bar"><span></span></div>
-
-        <div class="wave">
-            ∿ ∿ ∿ ∿ ∿ ∿
+        <div class="system">
+            <span class="indicator"></span>
+            SYSTEM ONLINE
         </div>
 
-        <p class="small">CORE SYSTEM ACTIVE</p>
+    </header>
 
-    </div>
 
-    <div class="center-display">
+    <!-- MAIN DISPLAY -->
 
-        <div class="heading">
-            PERSONAL AI INTERFACE
-        </div>
+    <section class="main-display">
 
-        <div class="hud">
+        <!-- LEFT PANEL -->
 
-            <div class="hud-ring ring1"></div>
-            <div class="hud-ring ring2"></div>
-            <div class="hud-ring ring3"></div>
-            <div class="hud-ring ring4"></div>
+        <aside class="left-panel">
 
-            <button id="micButton" class="head-button"
-            aria-label="Talk to JARVIS">
+            <div class="panel-title">
+                SYSTEM STATUS
+            </div>
 
-                <svg viewBox="0 0 300 330"
-                class="hologram" xmlns="http://www.w3.org/2000/svg">
+            <div class="mini-circle">
+                <span>98%</span>
+            </div>
 
-                <defs>
-                    <radialGradient id="face">
-                        <stop stop-color="#4de9ff"
-                        stop-opacity=".65"/>
-                        <stop offset="1"
-                        stop-color="#008cff"
-                        stop-opacity=".05"/>
-                    </radialGradient>
+            <p>NEURAL ACTIVITY</p>
 
-                    <filter id="light">
-                        <feGaussianBlur stdDeviation="3"
-                        result="blur"/>
-                        <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                    </filter>
-                </defs>
+            <div class="bar">
+                <span></span>
+            </div>
 
-                <path d="
-                M150 22
-                C95 22 55 65 55 130
-                L65 220
-                Q70 280 150 310
-                Q230 280 235 220
-                L245 130
-                C245 65 205 22 150 22Z"
-                fill="url(#face)"
-                stroke="#24cfff"
-                stroke-width="2.5"
-                filter="url(#light)"/>
+            <p>PROCESSING</p>
 
-                <g fill="none" stroke="#40dcff"
-                stroke-width="1.5" filter="url(#light)">
+            <div class="bar">
+                <span></span>
+            </div>
 
-                    <path d="M150 25 L150 300"/>
+            <div class="wave">
+                ∿ ∿ ∿ ∿ ∿ ∿
+            </div>
 
-                    <path d="M70 105 Q110 75 135 105"/>
-                    <path d="M165 105 Q190 75 230 105"/>
+            <p class="small">
+                CORE SYSTEM ACTIVE
+            </p>
 
-                    <path d="M80 140 Q110 120 135 140"/>
-                    <path d="M165 140 Q190 120 220 140"/>
+        </aside>
 
-                    <path d="M110 200 Q150 220 190 200"/>
 
-                    <path d="M120 240 Q150 255 180 240"/>
+        <!-- CENTRAL JARVIS INTERFACE -->
 
-                    <path d="M80 165 Q100 190 115 210"/>
-                    <path d="M220 165 Q200 190 185 210"/>
+        <div class="center-display assistant">
 
-                    <path d="M120 100 L130 130 L120 155"/>
-                    <path d="M180 100 L170 130 L180 155"/>
+            <div class="heading">
+                PERSONAL AI INTERFACE
+            </div>
 
-                    <path d="M150 130 L135 190 L150 200 L165 190"/>
 
-                    <path d="M100 270 L150 290 L200 270"/>
+            <div class="hud">
 
-                </g>
+                <div class="hud-ring ring1"></div>
 
-                <g fill="#a5f6ff" filter="url(#light)">
+                <div class="hud-ring ring2"></div>
 
-                    <circle cx="110" cy="140" r="5"/>
-                    <circle cx="190" cy="140" r="5"/>
-                    <circle cx="150" cy="190" r="4"/>
-                    <circle cx="120" cy="240" r="3"/>
-                    <circle cx="180" cy="240" r="3"/>
+                <div class="hud-ring ring3"></div>
 
-                </g>
+                <div class="hud-ring ring4"></div>
 
-                <g stroke="#50dfff" opacity=".6"
-                stroke-width="1">
 
-                    <path d="M55 120 L245 120"/>
-                    <path d="M65 170 L235 170"/>
-                    <path d="M75 220 L225 220"/>
-                    <path d="M90 270 L210 270"/>
+                <!-- HOLOGRAPHIC AI HEAD -->
 
-                </g>
+                <button
+                    id="micButton"
+                    class="head-button"
+                    type="button"
+                    aria-label="Speak to JARVIS">
 
-                </svg>
+                    <svg
+                        viewBox="0 0 300 330"
+                        class="hologram"
+                        xmlns="http://www.w3.org/2000/svg">
+
+                        <defs>
+
+                            <radialGradient id="face">
+                                <stop offset="0%"
+                                      stop-color="#65eaff"
+                                      stop-opacity=".65"/>
+
+                                <stop offset="100%"
+                                      stop-color="#008cff"
+                                      stop-opacity=".05"/>
+                            </radialGradient>
+
+                            <filter id="light">
+
+                                <feGaussianBlur
+                                    stdDeviation="3"
+                                    result="blur"/>
+
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+
+                            </filter>
+
+                        </defs>
+
+
+                        <!-- FACE STRUCTURE -->
+
+                        <path
+                            d="M150 22
+                            C95 22 55 65 55 130
+                            L65 220
+                            Q70 280 150 310
+                            Q230 280 235 220
+                            L245 130
+                            C245 65 205 22 150 22Z"
+
+                            fill="url(#face)"
+                            stroke="#24cfff"
+                            stroke-width="2.5"
+                            filter="url(#light)"/>
+
+
+                        <!-- HOLOGRAPHIC SCAN LINES -->
+
+                        <g
+                            fill="none"
+                            stroke="#40dcff"
+                            stroke-width="1.5"
+                            filter="url(#light)">
+
+                            <path d="M150 25 L150 300"/>
+
+                            <path d="M70 105 Q110 75 135 105"/>
+
+                            <path d="M165 105 Q190 75 230 105"/>
+
+                            <path d="M80 140 Q110 120 135 140"/>
+
+                            <path d="M165 140 Q190 120 220 140"/>
+
+                            <path d="M110 200 Q150 220 190 200"/>
+
+                            <path d="M120 240 Q150 255 180 240"/>
+
+                            <path d="M80 165 Q100 190 115 210"/>
+
+                            <path d="M220 165 Q200 190 185 210"/>
+
+                            <path d="M120 100 L130 130 L120 155"/>
+
+                            <path d="M180 100 L170 130 L180 155"/>
+
+                            <path d="M150 130 L135 190 L150 200 L165 190"/>
+
+                            <path d="M100 270 L150 290 L200 270"/>
+
+                        </g>
+
+
+                        <!-- NEURAL LIGHT POINTS -->
+
+                        <g
+                            fill="#a5f6ff"
+                            filter="url(#light)">
+
+                            <circle cx="110" cy="140" r="5"/>
+
+                            <circle cx="190" cy="140" r="5"/>
+
+                            <circle cx="150" cy="190" r="4"/>
+
+                            <circle cx="120" cy="240" r="3"/>
+
+                            <circle cx="180" cy="240" r="3"/>
+
+                        </g>
+
+
+                        <!-- SCANNING EFFECT -->
+
+                        <g
+                            stroke="#50dfff"
+                            opacity=".6"
+                            stroke-width="1">
+
+                            <path d="M55 120 L245 120"/>
+
+                            <path d="M65 170 L235 170"/>
+
+                            <path d="M75 220 L225 220"/>
+
+                            <path d="M90 270 L210 270"/>
+
+                        </g>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+            <!-- ASSISTANT INFORMATION -->
+
+            <h1>JARVIS</h1>
+
+            <p id="status">
+                Standing by for your command, Sir.
+            </p>
+
+            <p id="transcript" aria-live="polite">
+                Touch the hologram to speak.
+            </p>
+
+            <button
+                id="stopButton"
+                type="button"
+                hidden>
+
+                STOP SPEAKING
 
             </button>
 
         </div>
 
-        <h1>JARVIS</h1>
 
-        <p id="status">
-            Standing by for your command, Sir.
-        </p>
+        <!-- RIGHT PANEL -->
 
-        <p id="transcript">
-            Tap the hologram to speak.
-        </p>
+        <aside class="right-panel">
 
-        <button id="stopButton" hidden>
-            STOP SPEAKING
-        </button>
-
-        </div>
-
-        <div class="right-panel">
-
-            <div class="panel-title">NEURAL NETWORK</div>
+            <div class="panel-title">
+                NEURAL NETWORK
+            </div>
 
             <div class="network">
-                <span></span><span></span>
-                <span></span><span></span>
-                <span></span><span></span>
-                <span></span><span></span>
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
             </div>
 
             <p>INTELLIGENCE CORE</p>
 
-            <div class="bar"><span></span></div>
+            <div class="bar">
+                <span></span>
+            </div>
 
             <p>CONNECTION</p>
 
-            <div class="bar"><span></span></div>
+            <div class="bar">
+                <span></span>
+            </div>
 
-            <p class="small">AWAITING INPUT</p>
+            <p class="small">
+                AWAITING INPUT
+            </p>
+
+        </aside>
+
+    </section>
+
+
+    <!-- HOLOGRAPHIC PLATFORM -->
+
+    <footer>
+
+        <div class="platform">
+
+            <div class="platform-ring"></div>
+
+            <div class="platform-ring second"></div>
+
+            <div class="platform-light"></div>
 
         </div>
 
-</section>
+        <p>
+            ADVANCED ARTIFICIAL INTELLIGENCE
+        </p>
 
-<footer>
+        <p class="small">
+            JARVIS CORE SYSTEM · VERSION 2.0
+        </p>
 
-    <div class="footer-line"></div>
-
-    <div class="platform">
-        <div class="platform-ring"></div>
-        <div class="platform-ring second"></div>
-        <div class="platform-light"></div>
-    </div>
-
-    <p>ADVANCED ARTIFICIAL INTELLIGENCE</p>
-
-</footer>
+    </footer>
 
 </main>
 
-<script src="app.js"></script>
+
+<!-- VOICE ENGINE -->
+
+<script src="app.js?v=6"></script>
 
 </body>
 </html>
