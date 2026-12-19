@@ -1,74 +1,71 @@
 const status = document.getElementById("status");
+const transcript = document.getElementById("transcript");
+const micButton = document.getElementById("micButton");
+const stopButton = document.getElementById("stopButton");
+const assistant = document.querySelector(".assistant");
 
-const transcript =
-document.getElementById("transcript");
-
-const micButton =
-document.getElementById("micButton");
-
-const stopButton =
-document.getElementById("stopButton");
-
-const orb =
-document.querySelector(".orb-container");
-
-const Recognition =
+const SpeechRecognition =
 window.SpeechRecognition ||
 window.webkitSpeechRecognition;
 
 let recognition;
+let speaking = false;
+
+function setState(state, message) {
+    assistant.classList.remove(
+        "listening", "speaking"
+    );
+
+    if (state) assistant.classList.add(state);
+
+    status.textContent = message;
+}
 
 function speak(message) {
 
     window.speechSynthesis.cancel();
 
-    const speech =
-    new SpeechSynthesisUtterance(message);
+    const voice = new SpeechSynthesisUtterance(message);
 
-    speech.lang = "en-GB";
-    speech.rate = 0.92;
-    speech.pitch = 0.88;
+    voice.lang = "en-GB";
+    voice.rate = 0.92;
+    voice.pitch = 0.88;
 
-    speech.onstart = () => {
-        status.textContent = "Speaking, Sir.";
+    voice.onstart = () => {
+        speaking = true;
+        setState("speaking", "Speaking, Sir.");
         stopButton.hidden = false;
     };
 
-    speech.onend = () => {
-        status.textContent =
-        "Standing by for your command.";
-
+    voice.onend = () => {
+        speaking = false;
         stopButton.hidden = true;
-        orb.classList.remove("listening");
+        setState("", "Standing by for your command.");
     };
 
-    window.speechSynthesis.speak(speech);
+    window.speechSynthesis.speak(voice);
 }
 
 function listen() {
 
-    if (!Recognition) {
+    if (!SpeechRecognition) {
         status.textContent =
-        "Speech recognition unavailable. Use Chrome.";
-
+        "Please use Google Chrome for voice recognition.";
         return;
     }
 
-    recognition = new Recognition();
+    recognition = new SpeechRecognition();
 
     recognition.lang = "en-GB";
     recognition.continuous = false;
     recognition.interimResults = false;
 
     recognition.onstart = () => {
-
-        status.textContent =
-        "Listening, Sir...";
-
-        orb.classList.add("listening");
+        setState("listening", "Listening, Sir...");
+        transcript.textContent = "I'm listening.";
     };
 
-    recognition.onresult = (event) => {
+    recognition.onresult = event => {
 
         const command =
         event.results[0][0].transcript;
@@ -78,19 +75,19 @@ function listen() {
         processCommand(command);
     };
 
-    recognition.onerror = () => {
-
-        status.textContent =
-        "I couldn't hear that clearly, Sir.";
-
-        orb.classList.remove("listening");
+    recognition.onerror = event => {
+        setState("", "Microphone error: " + event.error);
     };
 
     recognition.onend = () => {
-        orb.classList.remove("listening");
+        assistant.classList.remove("listening");
     };
 
-    recognition.start();
+    try {
+        recognition.start();
+    } catch (error) {
+        setState("", "Please try again, Sir.");
+    }
 }
 
 function processCommand(command) {
@@ -101,65 +98,36 @@ function processCommand(command) {
 
         speak("Good day, Sir. How may I assist you?");
 
-    }
-
-    else if (text.includes("your name")) {
+    } else if (text.includes("your name")) {
 
         speak("I am JARVIS, your personal AI assistant.");
 
-    }
+    } else if (text.includes("time")) {
 
-    else if (text.includes("time")) {
+        speak("The current time is " +
+        new Date().toLocaleTimeString("en-GB"));
 
-        const time =
-        new Date().toLocaleTimeString("en-GB");
+    } else if (text.includes("date")) {
 
-        speak("The current time is " + time);
+        speak("Today is " +
+        new Date().toDateString());
 
-    }
+    } else {
 
-    else if (text.includes("date")) {
-
-        const date =
-        new Date().toDateString();
-
-        speak("Today is " + date);
-
-    }
-
-    else if (text.includes("stop")) {
-
-        window.speechSynthesis.cancel();
-
-        speak("Certainly, Sir.");
-
-    }
-
-    else {
-
-        speak(
-        "I have received your command, Sir. " +
-        "My advanced intelligence connection is not yet configured."
-        );
+        speak("I have received your command, Sir. " +
+        "My advanced intelligence connection is being prepared.");
 
     }
 }
 
 micButton.addEventListener("click", () => {
-
     window.speechSynthesis.cancel();
-
     listen();
-
 });
 
 stopButton.addEventListener("click", () => {
-
     window.speechSynthesis.cancel();
-
+    speaking = false;
     stopButton.hidden = true;
-
-    status.textContent =
-    "Standing by for your command.";
-
+    setState("", "Standing by, Sir.");
 });
