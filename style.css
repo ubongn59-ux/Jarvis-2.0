@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+    radial-gradient(circle, #102d4b, #050b16 75%);
+
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #71d9ff;
+    letter-spacing: 3px;
+}
+
+.online {
+    color: #48e9ad;
+    font-size: 10px;
+}
+
+.assistant {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.subtitle {
+    color: #6ba5c7;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 45px;
+}
+
+.orb-container {
+    width: 260px;
+    height: 260px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-bottom: 40px;
+}
+
+.ring {
+    position: absolute;
+    border: 1px solid #39bfff55;
+    border-radius: 50%;
+}
+
+.ring1 {
+    width: 100%;
+    height: 100%;
+    animation: pulse 3s infinite;
+}
+
+.ring2 {
+    width: 80%;
+    height: 80%;
+}
+
+.ring3 {
+    width: 65%;
+    height: 65%;
+    border-style: dashed;
+    animation: rotate 20s linear infinite;
+}
+
+.orb {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid #75eaff;
+    background:
+    radial-gradient(circle at 35% 30%,
+    #8beaff, #1679b4, #061b38);
+
+    box-shadow:
+    0 0 25px #28baff,
+    inset 0 0 25px #75eaff;
+
+    cursor: pointer;
+}
+
+.core {
+    width: 55px;
+    height: 55px;
+    margin: auto;
+    border: 2px solid #b5f4ff;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #42dfff;
+}
+
+h1 {
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+#status {
+    color: #8cbdd9;
+    font-size: 14px;
+}
+
+#transcript {
+    color: #5c91ad;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+#stopButton {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: transparent;
+    border: 1px solid #42bfff;
+    color: white;
+    border-radius: 25px;
+}
+
+footer {
+    text-align: center;
+    color: #52758e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.listening .orb {
+    box-shadow: 0 0 55px #39dfff;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.08);
+        opacity: 0.4;
+    }
+}
