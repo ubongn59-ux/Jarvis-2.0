@@ -1,70 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#050b16">
-
-    <title>JARVIS 2.0</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030914">
+<title>JARVIS 2.0</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <main class="container">
+<main class="container">
 
-        <header>
-            <h2>J.A.R.V.I.S.</h2>
-            <span class="online">
-                ● SYSTEM ONLINE
-            </span>
-        </header>
+<header>
+    <div class="logo">J.A.R.V.I.S.</div>
+    <div class="online">● SYSTEM ONLINE</div>
+</header>
 
-        <section class="assistant">
+<section class="assistant">
 
-            <p class="subtitle">
-                PERSONAL INTELLIGENCE SYSTEM
-            </p>
+    <div class="subtitle">
+        PERSONAL INTELLIGENCE SYSTEM
+    </div>
 
-            <div class="orb-container">
+    <div class="brain-area">
 
-                <div class="ring ring1"></div>
-                <div class="ring ring2"></div>
-                <div class="ring ring3"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
 
-                <button id="micButton" class="orb"
-                    aria-label="Activate microphone">
-                    <div class="core"></div>
-                </button>
+        <button id="micButton" class="brain-button"
+        aria-label="Activate JARVIS">
 
-            </div>
+            <svg class="brain" viewBox="0 0 300 280"
+            xmlns="http://www.w3.org/2000/svg">
 
-            <h1>Good day, Sir.</h1>
+                <defs>
+                    <radialGradient id="brainColor">
+                        <stop offset="0%" stop-color="#b9faff"/>
+                        <stop offset="45%" stop-color="#36baff"/>
+                        <stop offset="100%" stop-color="#07518d"/>
+                    </radialGradient>
 
-            <p id="status">
-                Standing by for your command.
-            </p>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="5"
+                        result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
 
-            <p id="transcript">
-                Tap the circle to speak.
-            </p>
+                <g fill="url(#brainColor)"
+                   stroke="#75dcff"
+                   stroke-width="2"
+                   filter="url(#glow)">
 
-            <button id="stopButton" hidden>
-                STOP SPEAKING
-            </button>
+                    <path d="M145 35
+                    C115 10 80 30 78 58
+                    C45 50 27 82 42 108
+                    C15 125 30 160 52 165
+                    C42 195 65 218 91 211
+                    C105 243 139 240 149 218
+                    Z"/>
 
-        </section>
+                    <path d="M155 35
+                    C185 10 220 30 222 58
+                    C255 50 273 82 258 108
+                    C285 125 270 160 248 165
+                    C258 195 235 218 209 211
+                    C195 243 161 240 151 218
+                    Z"/>
 
-        <footer>
-            JARVIS AI SYSTEM · VERSION 2.0
-        </footer>
+                </g>
 
-    </main>
+                <g fill="none" stroke="#c1f7ff"
+                stroke-width="2" opacity=".9">
 
-    <script src="app.js"></script>
+                    <path d="M145 45 Q110 60 125 90
+                    T100 135 T130 185"/>
 
+                    <path d="M155 45 Q190 60 175 90
+                    T200 135 T170 185"/>
+
+                    <path d="M75 90 Q110 105 90 135"/>
+                    <path d="M225 90 Q190 105 210 135"/>
+
+                    <path d="M85 175 Q115 155 130 205"/>
+                    <path d="M215 175 Q185 155 170 205"/>
+
+                </g>
+
+                <g fill="#e5ffff" filter="url(#glow)">
+                    <circle cx="125" cy="90" r="4"/>
+                    <circle cx="175" cy="90" r="4"/>
+                    <circle cx="100" cy="135" r="4"/>
+                    <circle cx="200" cy="135" r="4"/>
+                    <circle cx="130" cy="185" r="4"/>
+                    <circle cx="170" cy="185" r="4"/>
+                    <circle cx="150" cy="125" r="5"/>
+                </g>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+    <h1>Good day, Sir.</h1>
+
+    <p id="status">
+        Standing by for your command.
+    </p>
+
+    <p id="transcript">
+        Touch the AI brain to speak.
+    </p>
+
+    <button id="stopButton" hidden>
+        STOP SPEAKING
+    </button>
+
+</section>
+
+<footer>
+    JARVIS INTELLIGENCE SYSTEM · V2.0
+</footer>
+
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
