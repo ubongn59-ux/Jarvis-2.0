@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#050b16">
+
+    <title>JARVIS 2.0</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h2>J.A.R.V.I.S.</h2>
+            <span class="online">
+                ● SYSTEM ONLINE
+            </span>
+        </header>
+
+        <section class="assistant">
+
+            <p class="subtitle">
+                PERSONAL INTELLIGENCE SYSTEM
+            </p>
+
+            <div class="orb-container">
+
+                <div class="ring ring1"></div>
+                <div class="ring ring2"></div>
+                <div class="ring ring3"></div>
+
+                <button id="micButton" class="orb"
+                    aria-label="Activate microphone">
+                    <div class="core"></div>
+                </button>
+
+            </div>
+
+            <h1>Good day, Sir.</h1>
+
+            <p id="status">
+                Standing by for your command.
+            </p>
+
+            <p id="transcript">
+                Tap the circle to speak.
+            </p>
+
+            <button id="stopButton" hidden>
+                STOP SPEAKING
+            </button>
+
+        </section>
+
+        <footer>
+            JARVIS AI SYSTEM · VERSION 2.0
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
